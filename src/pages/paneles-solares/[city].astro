@@ -1,0 +1,69 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+
+import { cities } from "../../data/cities";
+
+export async function getStaticPaths() {
+
+  return cities.map((city) => ({
+    params: {
+      city: city.slug
+    },
+
+    props: {
+      cityData: city
+    }
+  }));
+}
+
+const { cityData } = Astro.props;
+---
+
+<MainLayout
+  title={cityData.title}
+  description={cityData.description}
+>
+
+  <Navbar />
+
+  <section class="hero">
+
+    <div class="container hero-inner">
+
+      <div class="hero-content">
+
+        <p class="hero-label">
+          ENERGÍA SOLAR EN {cityData.city.toUpperCase()}
+        </p>
+
+        <h1>
+          {cityData.heroTitle}
+        </h1>
+
+        <p class="hero-text">
+          {cityData.heroText}
+        </p>
+
+        <div class="hero-buttons">
+
+          <a href="#" class="btn-primary">
+            Cotizar Proyecto
+          </a>
+
+          <a href="#" class="btn-secondary">
+            Ver Proyectos
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <Footer />
+
+</MainLayout>

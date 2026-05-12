@@ -1,0 +1,139 @@
+---
+import "../styles/global.css";
+
+const {
+  title = "Voltiera Energy | Energía Solar Premium",
+  description = "Sistemas solares residenciales, comerciales e industriales en Sonora.",
+} = Astro.props;
+---
+
+<html lang="es">
+
+<script type="application/ld+json" is:inline>
+{
+  "@context": "https://schema.org",
+  "@type": "SolarEnergyContractor",
+
+  "name": "Voltiera Energy",
+
+  "url": "https://www.voltiera.mx",
+
+  "logo": "https://www.voltiera.mx/images/logo-voltiera.png",
+
+  "image": "https://www.voltiera.mx/images/hero/hero-solar.jpg",
+
+  "telephone": "+52 6622334287",
+
+  "email": "hola@voltiera.mx",
+
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Periferico Oriente S/N, entre De La Rosa y Salamanda",
+    "addressLocality": "Hermosillo",
+    "addressRegion": "Sonora",
+    "postalCode": "83156",
+    "addressCountry": "MX"
+  },
+
+  "areaServed": [
+    "Hermosillo",
+    "Nogales",
+    "Guaymas",
+    "Ciudad Obregón",
+    "Caborca",
+    "Sonora"
+  ],
+
+  "sameAs": [
+    "https://www.instagram.com/voltiera.energy",
+    "https://www.facebook.com/profile.php?id=61588851752496"
+  ],
+
+  "foundingDate": "2014",
+
+  "description": "Empresa especializada en sistemas solares residenciales, comerciales e industriales en Sonora.",
+
+  "priceRange": "$$"
+}
+</script>
+
+  <head>
+
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <title>{title}</title>
+
+    <meta
+      name="description"
+      content={description}
+    />
+
+    <meta
+      name="robots"
+      content="index, follow"
+    />
+
+    <meta
+      property="og:title"
+      content={title}
+    />
+
+    <meta
+      property="og:description"
+      content={description}
+    />
+
+    <meta
+      property="og:type"
+      content="website"
+    />
+
+    <meta
+      property="og:image"
+      content="/images/hero/hero-solar.jpg"
+    />
+
+    <link
+      rel="icon"
+      type="image/png"
+      href="/images/logo-voltiera.png"
+    />
+
+    <!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4BXBEZ4PQ0"></script>
+
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+
+  function gtag(){
+    dataLayer.push(arguments);
+  }
+
+  gtag('js', new Date());
+
+  gtag('config', 'G-4BXBEZ4PQ0');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Barlow:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+  </head>
+
+  <body>
+
+    <slot />
+
+  </body>
+
+</html>
